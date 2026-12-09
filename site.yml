@@ -1,0 +1,7 @@
+---
+
+- name: Configure Redis server
+  hosts: localhost
+  become: yes
+  roles:
+    - redis

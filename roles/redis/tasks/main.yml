@@ -1,0 +1,27 @@
+---
+
+- name: Install Redis server
+  apt:
+    name: redis-server
+    state: present
+    update_cache: yes
+
+- name: Ensure Redis is running
+  service:
+    name: redis-server
+    state: started
+    enabled: yes
+
+
+- name: Copy Redis configuration
+  copy:
+    src: redis.conf
+    dest: /etc/redis/redis.conf
+    owner: root
+    group: redis
+    mode: '0640'
+  notify: Restart Redis
+
+- name: Show Git version control test
+  debug:
+    msg: "Ansible is running from the sunshine repository"
